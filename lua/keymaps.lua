@@ -14,7 +14,7 @@ end, { expr = true, silent = true }) -- Move up, but use 'gk' if no count is giv
 keymap("n", "<C-d>", "<C-d>zz") -- Scroll down and center the cursor
 keymap("n", "<C-u>", "<C-u>zz") -- Scroll up and center the cursor
 keymap("n", "<Leader>w", "<cmd>w!<CR>", s) -- Save the current file
-keymap("n", "<Leader>r", "<cmd>restart<CR>", s) -- Save the current file
+keymap("n", "<Leader>re", "<cmd>restart<CR>", s) -- Save the current file
 keymap("n", "<Leader>q", "<cmd>q<CR>", s) -- Quit Neovim
 keymap("n", "<Leader>te", "<cmd>tabnew<CR>", s) -- Open a new tab
 keymap("n", "<Leader>_", "<cmd>vsplit<CR>", s) -- Split the window vertically
@@ -33,6 +33,7 @@ keymap("n", "-", "<CMD>Oil<CR>", { desc = "Open parent directory" }) -- open oil
 --- fzf keymaps
 keymap("n", "<leader>ff", "<cmd>FzfLua files<CR>")
 keymap("n", "<leader>fg", "<cmd>FzfLua live_grep<CR>")
+keymap("n", "<leader>fb", "<cmd>FzfLua grep_curbuf<CR>")
 keymap("n", "<leader>fr", "<cmd>FzfLua lsp_references<CR>")
 keymap("n", "<leader>od", "<cmd>FzfLua diagnostics_document<CR>")
 keymap("n", "<leader>gd", "<cmd>FzfLua lsp_definitions<CR>")
@@ -41,5 +42,9 @@ keymap("n", "<leader>fn", function()
 		cwd = vim.fn.expand("~/.config/nvim"),
 	})
 end)
+
+keymap("n", "<leader>sr", function()
+	require("grug-far").open()
+end, { desc = "Open grug-far" })
 
 local opts = { noremap = true, silent = true }

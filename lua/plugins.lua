@@ -62,13 +62,13 @@ require("mini.icons").setup({})
 vim.pack.add({
 	"https://github.com/stevearc/oil.nvim",
 })
+
 require("oil").setup({
 	default_file_explorer = true,
 	view_options = {
 		show_hidden = true,
 	},
 })
-
 -- colorscheme
 vim.pack.add({
 	"https://github.com/aktersnurra/no-clown-fiesta.nvim",
@@ -127,5 +127,13 @@ require("conform").setup({
 	},
 })
 
+-- Find and replace
+vim.pack.add({
+	"https://github.com/MagicDuck/grug-far.nvim",
+})
+require("grug-far").setup({
+	-- options, see Configuration section below
+	-- there are no required options atm
+})
 -- lspinfo
 vim.pack.add({ "https://github.com/neovim/nvim-lspconfig" })
