@@ -29,4 +29,6 @@ opt.grepprg = "rg --vimgrep --smart-case"
 opt.grepformat = "%f:%l:%c:%m"
 
 vim.cmd.filetype("plugin indent on") -- Enable filetype detection, plugins, and indentation
-vim.cmd.colorscheme("no-clown-fiesta")
+vim.cmd.colorscheme("habamax")
+vim.api.nvim_set_hl(0, "Normal", { bg = "NONE" })
+vim.api.nvim_set_hl(0, "NormalNC", { bg = "NONE" })
